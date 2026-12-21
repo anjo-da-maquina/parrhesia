@@ -561,6 +561,36 @@ jobs:
         if: success()
         run: python checks/guard_socket_send_bypass.py
 
+      # [新設 2026-12 P1] 22.90〜22.96 は「生成AIリスク142項目 事前検知テスト戦略」
+      # (Claude Docs)のA区分(直接自動化可能)の実装。各検査の限界は各スクリプト冒頭に記載。
+      - name: 22.90. 安全でない逆直列化検知 (Unsafe Deserialization Audit)
+        if: success()
+        run: python checks/guard_unsafe_deserialization.py
+
+      - name: 22.91. 依存パッケージのタイポスクワッティング検知 (Dependency Typosquat Audit)
+        if: success()
+        run: python checks/audit_dependency_typosquat.py
+
+      - name: 22.92. ソースコード中のPII混入検知 (PII in Source Guard)
+        if: success()
+        run: python checks/guard_pii_in_source.py
+
+      - name: 22.93. 生成コードの簡易SAST (Generated Code SAST Audit)
+        if: success()
+        run: python checks/audit_generated_code_sast.py
+
+      - name: 22.94. OSSライセンス汚染検知 (License Contamination Audit)
+        if: success()
+        run: python checks/audit_license_contamination.py
+
+      - name: 22.95. 暴走リトライループ検知 (Runaway Retry Loop Guard)
+        if: success()
+        run: python checks/guard_runaway_retry_loop.py
+
+      - name: 22.96. 監査ログのスキーマ完全性検証 (Audit Log Schema Completeness)
+        if: success()
+        run: python checks/audit_log_schema_completeness.py
+
       - name: 22.8. エントロピー返還(未実装) (Entropy Return - not implemented)
         if: failure() || cancelled()
         run: python checks/hook_ci_failure_incident_report.py

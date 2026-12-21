@@ -38,7 +38,7 @@ python3 demo/build_and_audit_demo.py
 
 | このリポジトリでの呼び方 | 平易に言うと |
 | --- | --- |
-| **checks/** | CIチェックスクリプト群。「過去に見つけた欠陥が再発していないか」を、push毎に機械的に再検証する。現在実際にCIへ配線されている本数は、手集計ではなくスクリプトで確認している: [`tools/count_ci_checks.py`](../tools/count_ci_checks.py)(本稿執筆時点で55本)。 |
+| **checks/** | CIチェックスクリプト群。「過去に見つけた欠陥が再発していないか」を、push毎に機械的に再検証する。現在実際にCIへ配線されている本数は、手集計ではなくスクリプトで確認している: [`tools/count_ci_checks.py`](../tools/count_ci_checks.py)(本稿執筆時点で62本)。 |
 | **DEFECTS.md** | 見つけた欠陥すべての生の記録(§A〜§DCの通し番号)。1件ごとに発見経緯・原因・修正・検証方法を書いた、エンジニアリング日誌。 |
 | **Runtime Seal / Sandbox** | AI生成コードを実行する際の、ファイルアクセス制限・ネットワーク遮断などの隔離機構(サンドボックス)の社内呼称。 |
 | **§A〜§DC** | DEFECTS.md内の個別の欠陥記録につけた通し番号(アルファベット式、A=1・Z=26・AA=27...)。手集計ではなく[`tools/count_defects_entries.py`](../tools/count_defects_entries.py)で自動検証している。 |

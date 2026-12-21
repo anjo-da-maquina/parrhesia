@@ -193,3 +193,28 @@ def scan_for_leaked_secrets(root: Path = None):
             if pat.search(text):
                 hits.append((rel, pat.pattern))
     return hits
+
+
+# [新設 2026-12 P1] 「生成AIリスク142項目 事前検知テスト戦略」A区分の
+# 静的検査群(guard_unsafe_deserialization / guard_pii_in_source /
+# audit_generated_code_sast / audit_license_contamination /
+# guard_runaway_retry_loop)が共通で使うファイル走査ヘルパー。
+# 除外判定は scan_for_leaked_secrets と同じく「完全一致、または区切り
+# 文字付きの配下」で行い、前方一致だけで別ディレクトリを素通りさせる
+# 欠陥(§AA と同種)を持ち込まないようにする。
+# 先頭が "." のディレクトリ(.git, .venv 等)と、pytest が並列実行時に
+# 残す "pytest-cache-files-*" は、リポジトリの成果物ではないため常に除外する。
+def iter_repo_files(root: Path = None, suffixes=(".py",), excluded_dirs=frozenset()):
+    if root is None:
+        root = ROOT
+    for p in sorted(root.rglob("*")):
+        if not p.is_file() or p.suffix not in suffixes:
+            continue
+        rel = p.relative_to(root).as_posix()
+        parts = rel.split("/")
+        if any(part.startswith(".") or part.startswith("pytest-cache-files-") or part == "__pycache__"
+               for part in parts[:-1]):
+            continue
+        if any(rel == ex or rel.startswith(ex + "/") for ex in excluded_dirs):
+            continue
+        yield p, rel
